@@ -1,0 +1,33 @@
+{
+  "name": "nightshift-crew",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Automated Tech Debt Night Crew for the Night Shift hackathon.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "test": "node --test dist/__tests__/checkpoint.test.js dist/__tests__/crew.test.js",
+    "shift": "node ./dist/index.js",
+    "demo-one": "node ./dist/index.js --demo-one"
+  },
+  "keywords": [
+    "omega",
+    "tirion",
+    "sonarqube",
+    "automation",
+    "team",
+    "techdebt",
+    "nightshift"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.0.0",
+    "@future-agi/omega-memory": "^1.0.0",
+    "@future-agi/omega-sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.4.0"
+  }
+}

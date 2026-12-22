@@ -10,7 +10,9 @@ coverage/
 
 # Local cloned target repository & scratch data
 work/
-state/*.tmp
+state/
+.tirion/
+.agents/
 
 # Logs / OS junk
 *.log
