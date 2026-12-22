@@ -5,6 +5,7 @@ import type { FileMemoryStore } from '@future-agi/omega-memory';
 import { CONFIG } from './config.js';
 import type { QueuedIssue } from './scanner-planner-agent.js';
 import { Logger } from './utils/logger.js';
+import { resolveCmdExe, resolveGhBin, resolveGitBin, resolvePnpmBin } from './utils/resolve-bin.js';
 
 const logger = new Logger('VerifierReporter');
 
@@ -46,9 +47,10 @@ function hasSecretInAddedLines(diffOutput: string): boolean {
 
 function cleanupAndCheckoutMain(repoDir: string): void {
   try {
-    execFileSync('git', ['-C', repoDir, 'reset', '--hard', 'HEAD'], { stdio: 'inherit', shell: false });
-    execFileSync('git', ['-C', repoDir, 'clean', '-fd'], { stdio: 'inherit', shell: false });
-    execFileSync('git', ['-C', repoDir, 'checkout', 'main'], { stdio: 'inherit', shell: false });
+    const gitBin = resolveGitBin();
+    execFileSync(gitBin, ['-C', repoDir, 'reset', '--hard', 'HEAD'], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['-C', repoDir, 'clean', '-fd'], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['-C', repoDir, 'checkout', 'main'], { stdio: 'inherit', shell: false });
   } catch (err) {
     logger.warn('Cleanup/checkout main encountered an error.', err);
   }
@@ -185,13 +187,15 @@ export async function runVerifierReporterAgent(
   let statusOutput = '';
   let diffOutput = '';
   let aheadCommits = 0;
+  let gitBin = '';
   try {
-    statusOutput = execFileSync('git', ['-C', repoDir, 'status', '--porcelain', '--', '.', ':!.tirion', ':!.agents'], { encoding: 'utf8', shell: false });
-    const aheadRaw = execFileSync('git', ['-C', repoDir, 'rev-list', '--count', 'main..HEAD'], { encoding: 'utf8', shell: false }).trim();
+    gitBin = resolveGitBin();
+    statusOutput = execFileSync(gitBin, ['-C', repoDir, 'status', '--porcelain', '--', '.', ':!.tirion', ':!.agents'], { encoding: 'utf8', shell: false });
+    const aheadRaw = execFileSync(gitBin, ['-C', repoDir, 'rev-list', '--count', 'main..HEAD'], { encoding: 'utf8', shell: false }).trim();
     aheadCommits = Number.parseInt(aheadRaw, 10) || 0;
     diffOutput = aheadCommits > 0
-      ? execFileSync('git', ['-C', repoDir, 'diff', 'main', '--', '.', ':!.tirion', ':!.agents'], { encoding: 'utf8', shell: false })
-      : execFileSync('git', ['-C', repoDir, 'diff', '--', '.', ':!.tirion', ':!.agents'], { encoding: 'utf8', shell: false });
+      ? execFileSync(gitBin, ['-C', repoDir, 'diff', 'main', '--', '.', ':!.tirion', ':!.agents'], { encoding: 'utf8', shell: false })
+      : execFileSync(gitBin, ['-C', repoDir, 'diff', '--', '.', ':!.tirion', ':!.agents'], { encoding: 'utf8', shell: false });
   } catch (err) {
     const reason = `git status/diff failed: ${err instanceof Error ? err.message : String(err)}`;
     logger.error(reason);
@@ -230,6 +234,7 @@ export async function runVerifierReporterAgent(
 
   // Exact verified order for logpulse: build first (compiles @logpulse/schema), then typecheck; skip interactive next lint
   const isWin = process.platform === 'win32';
+  const pnpmBin = resolvePnpmBin();
   const checkSteps = ['build', 'typecheck'];
   let failedStep = '';
 
@@ -237,13 +242,13 @@ export async function runVerifierReporterAgent(
     logger.info(`Running target check: ${step}...`);
     try {
       if (isWin) {
-        execFileSync('cmd.exe', ['/d', '/s', '/c', 'pnpm.cmd', '-r', 'run', step], {
+        execFileSync(resolveCmdExe(), ['/d', '/s', '/c', pnpmBin, '-r', 'run', step], {
           cwd: repoDir,
           stdio: 'inherit',
           shell: false
         });
       } else {
-        execFileSync('pnpm', ['-r', 'run', step], { cwd: repoDir, stdio: 'inherit', shell: false });
+        execFileSync(pnpmBin, ['-r', 'run', step], { cwd: repoDir, stdio: 'inherit', shell: false });
       }
     } catch {
       failedStep = step;
@@ -289,13 +294,13 @@ export async function runVerifierReporterAgent(
     ].join('\n');
 
     if (statusOutput.trim()) {
-      execFileSync('git', ['-C', repoDir, 'add', '-A', '--', '.', ':!.tirion', ':!.agents'], { stdio: 'inherit', shell: false });
-      execFileSync('git', ['-C', repoDir, 'commit', '-m', prTitle], { stdio: 'inherit', shell: false });
+      execFileSync(gitBin, ['-C', repoDir, 'add', '-A', '--', '.', ':!.tirion', ':!.agents'], { stdio: 'inherit', shell: false });
+      execFileSync(gitBin, ['-C', repoDir, 'commit', '-m', prTitle], { stdio: 'inherit', shell: false });
     }
-    execFileSync('git', ['-C', repoDir, 'push', '-u', 'origin', branchName], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['-C', repoDir, 'push', '-u', 'origin', branchName], { stdio: 'inherit', shell: false });
 
     const prUrl = execFileSync(
-      'gh',
+      resolveGhBin(),
       ['pr', 'create', '--base', 'main', '--head', branchName, '--title', prTitle, '--body', prBody, '--draft'],
       { cwd: repoDir, encoding: 'utf8', shell: false }
     ).trim();

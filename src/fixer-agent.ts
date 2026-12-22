@@ -1,9 +1,9 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { CONFIG } from './config.js';
 import type { QueuedIssue } from './scanner-planner-agent.js';
 import { Logger } from './utils/logger.js';
+import { resolveGitBin, resolveTirionBin } from './utils/resolve-bin.js';
 
 const logger = new Logger('FixerAgent');
 
@@ -14,28 +14,19 @@ export interface FixResult {
   reason: string;
 }
 
-function resolveTirionBin(): string {
-  const configured = CONFIG.TIRION_BIN || 'tirion';
-  if (process.platform === 'win32' && configured === 'tirion') {
-    const localAppData = process.env.LOCALAPPDATA ?? '';
-    const candidate = resolve(localAppData, 'Programs', 'tirion', 'tirion.exe');
-    if (existsSync(candidate)) return candidate;
-  }
-  return configured;
-}
-
 function prepareBranch(repoDir: string, branchName: string): void {
-  const existing = execFileSync('git', ['-C', repoDir, 'branch', '--list', branchName], {
+  const gitBin = resolveGitBin();
+  const existing = execFileSync(gitBin, ['-C', repoDir, 'branch', '--list', branchName], {
     encoding: 'utf8',
     shell: false
   }).trim();
 
   if (existing.includes(branchName)) {
     logger.info(`Branch ${branchName} already exists — checking it out cleanly for resume.`);
-    execFileSync('git', ['-C', repoDir, 'checkout', branchName], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['-C', repoDir, 'checkout', branchName], { stdio: 'inherit', shell: false });
   } else {
-    execFileSync('git', ['-C', repoDir, 'checkout', 'main'], { stdio: 'inherit', shell: false });
-    execFileSync('git', ['-C', repoDir, 'checkout', '-b', branchName], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['-C', repoDir, 'checkout', 'main'], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['-C', repoDir, 'checkout', '-b', branchName], { stdio: 'inherit', shell: false });
   }
 }
 
@@ -91,7 +82,7 @@ export async function runFixerAgent(args: unknown): Promise<FixResult> {
     'Do NOT modify unrelated files, do NOT weaken configs, and do NOT touch secrets or passwords.'
   ].join(' ');
 
-  const tirionBin = resolveTirionBin();
+  const tirionBin = resolveTirionBin(CONFIG.TIRION_BIN);
   const tirionArgs = ['-C', repoDir, '--access', 'workspace', '--mode', 'build'];
   if (CONFIG.TIRION_PROVIDER_PROFILE) {
     tirionArgs.push('--build-provider-profile', CONFIG.TIRION_PROVIDER_PROFILE);

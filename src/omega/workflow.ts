@@ -90,10 +90,16 @@ function extractPromptText(request: ModelRequest): string {
 }
 
 function buildFallbackSummary(prompt: string): string {
-  const match = /\{[\s\S]*\}/.exec(prompt);
-  if (match) {
+  const start = prompt.indexOf('{');
+  const end = prompt.lastIndexOf('}');
+  if (start !== -1 && end > start) {
     try {
-      const parsed = JSON.parse(match[0]) as { status?: string; issueKey?: string; reason?: string; prUrl?: string };
+      const parsed = JSON.parse(prompt.slice(start, end + 1)) as {
+        status?: string;
+        issueKey?: string;
+        reason?: string;
+        prUrl?: string;
+      };
       if (parsed.status === 'pr_opened') {
         return `Opened draft PR for ${parsed.issueKey ?? 'issue'} (${parsed.prUrl ?? 'created'}) after passing build and typecheck.`;
       }

@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import type { FileMemoryStore } from '@future-agi/omega-memory';
 import { CONFIG } from './config.js';
 import { Logger } from './utils/logger.js';
+import { resolveGitBin } from './utils/resolve-bin.js';
 
 const logger = new Logger('ScannerPlanner');
 
@@ -86,15 +87,16 @@ async function loadSeenIssueKeys(memoryStore?: FileMemoryStore): Promise<Set<str
 }
 
 function ensureTargetRepo(repoDir: string): void {
+  const gitBin = resolveGitBin();
   if (!existsSync(repoDir)) {
     logger.info(`Cloning target repo from ${CONFIG.TARGET_REPO_URL} into ${repoDir}...`);
-    execFileSync('git', ['clone', '--depth', '1', CONFIG.TARGET_REPO_URL, repoDir], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['clone', '--depth', '1', CONFIG.TARGET_REPO_URL, repoDir], { stdio: 'inherit', shell: false });
     return;
   }
   logger.info(`Target repo exists at ${repoDir}. Fetching & checking out main...`);
   try {
-    execFileSync('git', ['-C', repoDir, 'fetch', 'origin', 'main'], { stdio: 'inherit', shell: false });
-    execFileSync('git', ['-C', repoDir, 'checkout', 'main'], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['-C', repoDir, 'fetch', 'origin', 'main'], { stdio: 'inherit', shell: false });
+    execFileSync(gitBin, ['-C', repoDir, 'checkout', 'main'], { stdio: 'inherit', shell: false });
   } catch (err) {
     logger.warn('Could not cleanly fetch/checkout main; continuing with local checkout.', err);
   }
