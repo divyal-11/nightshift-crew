@@ -5,7 +5,7 @@ import type { FileMemoryStore } from '@future-agi/omega-memory';
 import { CONFIG } from './config.js';
 import type { QueuedIssue } from './scanner-planner-agent.js';
 import { Logger } from './utils/logger.js';
-import { resolveCmdExe, resolveGhBin, resolveGitBin, resolvePnpmBin } from './utils/resolve-bin.js';
+import { resolveGhBin, resolveGitBin, resolvePnpmInvocation } from './utils/resolve-bin.js';
 
 const logger = new Logger('VerifierReporter');
 
@@ -233,23 +233,18 @@ export async function runVerifierReporterAgent(
   }
 
   // Exact verified order for logpulse: build first (compiles @logpulse/schema), then typecheck; skip interactive next lint
-  const isWin = process.platform === 'win32';
-  const pnpmBin = resolvePnpmBin();
+  const pnpm = resolvePnpmInvocation();
   const checkSteps = ['build', 'typecheck'];
   let failedStep = '';
 
   for (const step of checkSteps) {
     logger.info(`Running target check: ${step}...`);
     try {
-      if (isWin) {
-        execFileSync(resolveCmdExe(), ['/d', '/s', '/c', pnpmBin, '-r', 'run', step], {
-          cwd: repoDir,
-          stdio: 'inherit',
-          shell: false
-        });
-      } else {
-        execFileSync(pnpmBin, ['-r', 'run', step], { cwd: repoDir, stdio: 'inherit', shell: false });
-      }
+      execFileSync(pnpm.cmd, [...pnpm.prefixArgs, '-r', 'run', step], {
+        cwd: repoDir,
+        stdio: 'inherit',
+        shell: false
+      });
     } catch {
       failedStep = step;
       logger.warn(`Check '${step}' failed.`);

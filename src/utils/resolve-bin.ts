@@ -34,19 +34,18 @@ export function resolveGhBin(): string {
   return pickExisting(process.env.GH_BIN, candidates, 'gh');
 }
 
-export function resolveCmdExe(): string {
-  const systemRoot = process.env.SystemRoot || 'C:\\Windows';
-  return pickExisting(process.env.ComSpec, [resolve(systemRoot, 'System32', 'cmd.exe')], 'cmd.exe');
-}
-
-export function resolvePnpmBin(): string {
+export function resolvePnpmInvocation(): { cmd: string; prefixArgs: string[] } {
+  const winCorepackJs = resolve('C:\\Program Files\\nodejs', 'node_modules', 'corepack', 'dist', 'pnpm.js');
+  if (process.platform === 'win32' && !process.env.PNPM_BIN && existsSync(winCorepackJs)) {
+    return { cmd: process.execPath, prefixArgs: [winCorepackJs] };
+  }
   const candidates = process.platform === 'win32'
     ? [
         'C:\\Program Files\\nodejs\\pnpm.cmd',
         resolve(process.env.APPDATA || '', 'npm', 'pnpm.cmd')
       ]
     : ['/usr/local/bin/pnpm', '/opt/homebrew/bin/pnpm', '/usr/bin/pnpm'];
-  return pickExisting(process.env.PNPM_BIN, candidates, 'pnpm');
+  return { cmd: pickExisting(process.env.PNPM_BIN, candidates, 'pnpm'), prefixArgs: [] };
 }
 
 export function resolveTirionBin(configured: string | undefined): string {
