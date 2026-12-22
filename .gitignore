@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local cloned target repository & scratch data
+work/
+state/*.tmp
+
+# Logs / OS junk
+*.log
+!runs/*.log
+.DS_Store
+Thumbs.db
