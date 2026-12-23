@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Morning Report - Night Shift Crew</title>
+  <style>
+    body { background-color: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 2rem; }
+    .container { max-width: 900px; margin: 0 auto; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 2rem; }
+    h1 { color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 0.5rem; }
+    h2 { color: #8b949e; margin-top: 1.5rem; border-bottom: 1px solid #21262d; padding-bottom: 0.3rem; }
+    ul { padding-left: 1.5rem; }
+    li { margin-bottom: 0.5rem; }
+    code { background: #21262d; color: #a5d6ff; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+    .badge-ok { background: #238636; color: #fff; padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: bold; }
+    .badge-err { background: #da3633; color: #fff; padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: bold; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: #0d1117; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; }
+    .summary-box { background: #21262d; border-left: 4px solid #58a6ff; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌅 Morning Report: Night Shift Tech Debt Crew</h1>
+    <div class="meta">
+      <div><strong>Start Time:</strong> 2026-12-22T17:40:00.478Z</div>
+      <div><strong>End Time:</strong> 2026-12-23T01:12:35.455Z</div>
+      <div><strong>Duration:</strong> 7.54 hours</div>
+      <div><strong>SonarCloud Project:</strong> <code>divyal-11_logpulse</code></div>
+      <div><strong>Quality Gate:</strong> <span class="badge-ok">OK</span></div>
+      <div><strong>Total Processed:</strong> 12</div>
+    </div>
+
+    <div class="summary-box">
+      <strong>Omega Agent Summary Note:</strong>
+      <p>Opened draft PR for AaKdK9cO6epzLBJoYFKp (https://github.com/divyal-11/logpulse/pull/7) after passing build and typecheck.</p>
+    </div>
+
+    <h2>🚀 Pull Requests Opened (7)</h2>
+    <ul>
+      <li><strong>[AaKdK9by6epzLBJoYFJ_]</strong> fix(AaKdK9by6epzLBJoYFJ_): resolve typescript:S8786 — <a href="https://github.com/divyal-11/logpulse/pull/1" target="_blank">https://github.com/divyal-11/logpulse/pull/1</a> (<code>nightshift/aakdk9by6epzlbjoyfj_</code>)</li><li><strong>[AaKdK9bw6epzLBJoYFJ6]</strong> fix(AaKdK9bw6epzLBJoYFJ6): resolve typescript:S8786 — <a href="https://github.com/divyal-11/logpulse/pull/2" target="_blank">https://github.com/divyal-11/logpulse/pull/2</a> (<code>nightshift/aakdk9bw6epzlbjoyfj6</code>)</li><li><strong>[AaKdK9bw6epzLBJoYFJ7]</strong> fix(AaKdK9bw6epzLBJoYFJ7): resolve typescript:S8786 — <a href="https://github.com/divyal-11/logpulse/pull/3" target="_blank">https://github.com/divyal-11/logpulse/pull/3</a> (<code>nightshift/aakdk9bw6epzlbjoyfj7</code>)</li><li><strong>[AaKdK9by6epzLBJoYFKA]</strong> fix(AaKdK9by6epzLBJoYFKA): resolve typescript:S7773 — <a href="https://github.com/divyal-11/logpulse/pull/4" target="_blank">https://github.com/divyal-11/logpulse/pull/4</a> (<code>nightshift/aakdk9by6epzlbjoyfka</code>)</li><li><strong>[AaKdK9bw6epzLBJoYFJ8]</strong> fix(AaKdK9bw6epzLBJoYFJ8): resolve typescript:S7773 — <a href="https://github.com/divyal-11/logpulse/pull/5" target="_blank">https://github.com/divyal-11/logpulse/pull/5</a> (<code>nightshift/aakdk9bw6epzlbjoyfj8</code>)</li><li><strong>[AaKdK9cL6epzLBJoYFKj]</strong> fix(AaKdK9cL6epzLBJoYFKj): resolve typescript:S5443 — <a href="https://github.com/divyal-11/logpulse/pull/6" target="_blank">https://github.com/divyal-11/logpulse/pull/6</a> (<code>nightshift/aakdk9cl6epzlbjoyfkj</code>)</li><li><strong>[AaKdK9cO6epzLBJoYFKp]</strong> fix(AaKdK9cO6epzLBJoYFKp): resolve typescript:S5443 — <a href="https://github.com/divyal-11/logpulse/pull/7" target="_blank">https://github.com/divyal-11/logpulse/pull/7</a> (<code>nightshift/aakdk9co6epzlbjoyfkp</code>)</li>
+    </ul>
+
+    <h2>⚠️ Skipped Secrets / Sensitive Items ("Needs You") (4)</h2>
+    <p><em>Security rule items (secrets:*, docker:*) are automatically isolated for human review.</em></p>
+    <ul>
+      <li>Rule: <code>secrets:S6698</code> | Component: <code>divyal-11_logpulse:docker-compose.yml</code> | Line: 238 | Msg: Make sure this PostgreSQL password gets changed and removed from the code.</li><li>Rule: <code>secrets:S6698</code> | Component: <code>divyal-11_logpulse:docker-compose.yml</code> | Line: 212 | Msg: Make sure this PostgreSQL password gets changed and removed from the code.</li><li>Rule: <code>secrets:S6698</code> | Component: <code>divyal-11_logpulse:services/triage-agent/src/config.py</code> | Line: 31 | Msg: Make sure this PostgreSQL password gets changed and removed from the code.</li><li>Rule: <code>secrets:S6698</code> | Component: <code>divyal-11_logpulse:packages/database/src/client.ts</code> | Line: 13 | Msg: Make sure this PostgreSQL password gets changed and removed from the code.</li>
+    </ul>
+
+    <h2>❌ Failed / Skipped Issues (5)</h2>
+    <ul>
+      <li><strong>[AaKdK9bv6epzLBJoYFJ4]</strong> (Rule: <code>typescript:S8786</code>): Tirion exited with code 1. npm --filter @logpulse/parser-workers build
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: incomplete after 1m 55s, 19 tool calls, 3 failed, 2 files, gemini-3.5-flash-lite, 392,867 input and 1,183 output tokens, $0.03, session sess_7db60578c87fa06e
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: pnpm build` still fails, continue it in the session with `tirion --resume sess_7db60578c87fa06e`</li><li><strong>[AaKdK9bw6epzLBJoYFJ9]</strong> (Rule: <code>typescript:S7773</code>): Tirion exited with code 1. kers test -- --pool=threads
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: incomplete after 57s, 6 tool calls, 1 failed, 1 file, gemini-3.5-flash-lite, 118,800 input and 576 output tokens, $0.03, session sess_33237120bafae3e9
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: pnpm --filter parser-workers test` still fails, continue it in the session with `tirion --resume sess_33237120bafae3e9`</li><li><strong>[AaKdK9bx6epzLBJoYFJ-]</strong> (Rule: <code>typescript:S7773</code>): Tirion exited with code 1. rt
+tool: shell, pnpm --filter parser-workers test
+tool: shell, pnpm --filter parser-workers test, failed: exit 1
+tirion: incomplete after 1m 14s, 8 tool calls, 3 failed, 1 file, gemini-3.5-flash-lite, 168,667 input and 637 output tokens, $0.02, session sess_86b9dcc54805d323
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: pnpm --filter parser-workers test` still fails, continue it in the session with `tirion --resume sess_86b9dcc54805d323`</li><li><strong>[AaKdK9bv6epzLBJoYFJ5]</strong> (Rule: <code>typescript:S7773</code>): Tirion exited with code 1. un --pool=threads
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: incomplete after 1m 20s, 10 tool calls, 3 failed, 1 file, gemini-3.5-flash-lite, 256,832 input and 869 output tokens, $0.04, session sess_650a5f3d88cbcaa5
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: pnpm --filter parser-workers test --run` still fails, continue it in the session with `tirion --resume sess_650a5f3d88cbcaa5`</li><li><strong>[AaKdK9bz6epzLBJoYFKB]</strong> (Rule: <code>typescript:S7773</code>): Tirion exited with code 1. t services/parser-workers/src/parsers/nginx.parser.ts, failed: exit 2
+tool: shell, pnpm --filter @logpulse/parser-workers exec tsc --noEmit
+tirion: incomplete after 43s, 7 tool calls, 3 failed, 1 file, gemini-3.5-flash-lite, 149,202 input and 560 output tokens, $0.01, session sess_deaca4ec07c65ad2
+warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: pnpm lint` still fails, continue it in the session with `tirion --resume sess_deaca4ec07c65ad2`</li>
+    </ul>
+
+    <h2>⚡ Crash & Resume Incidents (0)</h2>
+    <ul>
+      <li><em>Zero crashes or interruptions recorded; clean execution.</em></li>
+    </ul>
+  </div>
+</body>
+</html>
